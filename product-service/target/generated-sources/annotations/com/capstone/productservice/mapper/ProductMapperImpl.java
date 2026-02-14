@@ -8,8 +8,8 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-02-14T17:06:18+0530",
-    comments = "version: 1.5.5.Final, compiler: javac, environment: Java 17.0.18 (Homebrew)"
+    date = "2026-02-14T19:01:01+0530",
+    comments = "version: 1.5.5.Final, compiler: Eclipse JDT (IDE) 3.45.0.v20260128-0750, environment: Java 21.0.9 (Eclipse Adoptium)"
 )
 @Component
 public class ProductMapperImpl implements ProductMapper {
@@ -22,8 +22,8 @@ public class ProductMapperImpl implements ProductMapper {
 
         Product.ProductBuilder product = Product.builder();
 
-        product.name( request.getName() );
         product.description( request.getDescription() );
+        product.name( request.getName() );
         product.price( request.getPrice() );
         product.stock( request.getStock() );
 
@@ -38,9 +38,9 @@ public class ProductMapperImpl implements ProductMapper {
 
         ProductResponse.ProductResponseBuilder productResponse = ProductResponse.builder();
 
+        productResponse.description( product.getDescription() );
         productResponse.id( product.getId() );
         productResponse.name( product.getName() );
-        productResponse.description( product.getDescription() );
         productResponse.price( product.getPrice() );
         productResponse.stock( product.getStock() );
 

@@ -13,8 +13,8 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-02-14T17:06:19+0530",
-    comments = "version: 1.5.5.Final, compiler: javac, environment: Java 17.0.18 (Homebrew)"
+    date = "2026-02-14T19:00:57+0530",
+    comments = "version: 1.5.5.Final, compiler: Eclipse JDT (IDE) 3.45.0.v20260128-0750, environment: Java 21.0.9 (Eclipse Adoptium)"
 )
 @Component
 public class OrderMapperImpl implements OrderMapper {
@@ -40,9 +40,9 @@ public class OrderMapperImpl implements OrderMapper {
 
         OrderItem.OrderItemBuilder orderItem = OrderItem.builder();
 
+        orderItem.price( request.getPrice() );
         orderItem.productId( request.getProductId() );
         orderItem.quantity( request.getQuantity() );
-        orderItem.price( request.getPrice() );
 
         return orderItem.build();
     }
@@ -55,10 +55,10 @@ public class OrderMapperImpl implements OrderMapper {
 
         OrderResponse.OrderResponseBuilder orderResponse = OrderResponse.builder();
 
+        orderResponse.items( orderItemListToOrderItemResponseList( order.getItems() ) );
         if ( order.getStatus() != null ) {
             orderResponse.status( order.getStatus().name() );
         }
-        orderResponse.items( orderItemListToOrderItemResponseList( order.getItems() ) );
 
         return orderResponse.build();
     }
@@ -71,8 +71,8 @@ public class OrderMapperImpl implements OrderMapper {
 
         OrderItemResponse.OrderItemResponseBuilder orderItemResponse = OrderItemResponse.builder();
 
-        orderItemResponse.quantity( item.getQuantity() );
         orderItemResponse.price( item.getPrice() );
+        orderItemResponse.quantity( item.getQuantity() );
 
         return orderItemResponse.build();
     }
