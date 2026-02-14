@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: eureka-server
+  cloud:
+    config:
+      uri: http://localhost:8888
+      lable: main
+      fail-fast: true
+
+---
+
+spring:
+  profiles:
+    active:
+    - dev
